@@ -93,6 +93,11 @@ void* SwapBackArray_Last(const SwapBackArray* array)
 	return array->start + (array->elementSize * (array->count-1));
 }
 
+void* SwapBackArray_End(const SwapBackArray* array)
+{
+	return array->start + (array->elementSize * (array->count));
+}
+
 // LINEAR ALLOCATOR
 
 LinearAllocator LinearAllocator_Create(uint16 size)
@@ -112,7 +117,7 @@ uint16 LinearAllocator_Size(const LinearAllocator* linalloc)
 	return (uint16)(linalloc->end - linalloc->start);
 }
 
-void* LinearAllocator_Push(LinearAllocator* linalloc, uint16 size)
+void* LinearAllocator_Alloc(LinearAllocator* linalloc, uint16 size)
 {
 	if (LinearAllocator_Size(linalloc) > linalloc->capacity)
 	{

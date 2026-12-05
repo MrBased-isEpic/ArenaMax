@@ -118,7 +118,7 @@ GameObjectForm* GameObject_GetForm(GameObject* gameObject)
 
 	LinearAllocator gameObjectFormStore = LinearAllocator_Create(1024);
 
-	GameObjectForm* gForm = (GameObjectForm*)LinearAllocator_Push(
+	GameObjectForm* gForm = (GameObjectForm*)LinearAllocator_Alloc(
 		&gameObjectFormStore,
 		sizeof(GameObjectForm));
 
@@ -129,7 +129,7 @@ GameObjectForm* GameObject_GetForm(GameObject* gameObject)
 	while (iterator <= lastReference)
 	{
 		ComponentForm* form = (*iterator)->GetForm(*iterator);
-		void* copyDst = LinearAllocator_Push(&gameObjectFormStore, form->size);
+		void* copyDst = LinearAllocator_Alloc(&gameObjectFormStore, form->size);
 		memcpy(copyDst, form, form->size);
 		free(form);
 		iterator++;

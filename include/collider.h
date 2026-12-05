@@ -16,6 +16,11 @@ struct Collider
 	Vector3* normals = nullptr;
 };
 
-Collider Collider_Create(PhysicsState* physicsSatte, uint8 noOfSides);
+Collider Collider_Create(PhysicsState* physicsState, uint8 noOfSides);
+
+Collider Collider_CalculateWorldSpace(
+	Collider collider,
+	Transform transform,
+	PhysicsState* physicsState);
 
 void Collider_CalculateNormals(Collider collider);

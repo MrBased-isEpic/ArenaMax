@@ -40,6 +40,8 @@ void* SwapBackArray_Get(
 
 void* SwapBackArray_Last(const SwapBackArray* array);
 
+void* SwapBackArray_End(const SwapBackArray* array);
+
 //LINEAR ALLOCATOR
 
 struct LinearAllocator
@@ -54,7 +56,7 @@ LinearAllocator LinearAllocator_Create(uint16 size);
 
 uint16 LinearAllocator_Size(const LinearAllocator* linalloc);
 
-void* LinearAllocator_Push(LinearAllocator* linalloc, uint16 size);
+void* LinearAllocator_Alloc(LinearAllocator* linalloc, uint16 size);
 
 void LinearAllocator_Clear(LinearAllocator* linalloc);
 
