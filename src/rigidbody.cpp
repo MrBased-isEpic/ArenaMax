@@ -40,9 +40,9 @@ Component* RigidBody_Create(ComponentForm* form, GameState* gameState, GameObjec
 
 	rb.isStatic = rbForm->isStatic;
 
-	SwapBackArray_Add(&physicsState->dynamics, (void*)&rb);
+	SwapBackArray_Add(&physicsState->rigidbodies_dynamic, (void*)&rb);
 
-	RigidBody* rbPtr = (RigidBody*)SwapBackArray_Last(&physicsState->dynamics);
+	RigidBody* rbPtr = (RigidBody*)SwapBackArray_Last(&physicsState->rigidbodies_dynamic);
 
 	return (Component*)rbPtr;
 }
@@ -110,7 +110,7 @@ void RigidBody_Delete(
 	uint16 index;
 
 	Physics_GetRigidBody(physicsState, rigidbody->component.gameObjectId, &index);
-	SwapBackArray_Remove(&physicsState->dynamics, index);
+	SwapBackArray_Remove(&physicsState->rigidbodies_dynamic, index);
 
 	GameObject_SetComponentReference(
 		rigidbody->component.gameObject,

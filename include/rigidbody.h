@@ -29,9 +29,9 @@ struct RigidBody
 	bool isStatic = true;
 	Transform* transform = nullptr;
 
-	// world space position of the collider points.
 	Collider collider;
 	Collider collider_worldSpace;
+	// world space position of the collider points.
 	Vector3 points[5];
 
 	// The outwards direction each edge points towards.

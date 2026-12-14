@@ -5,10 +5,10 @@
 PhysicsState* Physics_Start()
 {
 	PhysicsState* physicState = new PhysicsState;
-	physicState->dynamics = SwapBackArray_Create(sizeof(RigidBody), 5);
+	physicState->rigidbodies_dynamic = SwapBackArray_Create(sizeof(RigidBody), 5);
 
-	physicState->points = LinearAllocator_Create(1024);
-	physicState->normals = LinearAllocator_Create(1024);
+	physicState->collider_points = LinearAllocator_Create(1024);
+	physicState->collider_normals = LinearAllocator_Create(1024);
 
 	Collider lp = Collider_Create(physicState, 5);
 
@@ -22,7 +22,7 @@ PhysicsState* Physics_Start()
 
 RigidBody* Physics_GetRigidBody(PhysicsState* physicsState, uint16 gameObjectId, uint16* index)
 {
-	return (RigidBody*)Component_GetWithId(&physicsState->dynamics, gameObjectId, index);
+	return (RigidBody*)Component_GetWithId(&physicsState->rigidbodies_dynamic, gameObjectId, index);
 }
 
 bool Physics_GetCollision(
@@ -50,23 +50,23 @@ void Physics_UpdateCollisions(PhysicsState* physicsState)
 	physicsState->collisions.clear();
 
 	//Collision Checks
-	for (int x = 0; x < physicsState->dynamics.count - 1; x++) // cycle thru rigidbody
+	for (int x = 0; x < physicsState->rigidbodies_dynamic.count - 1; x++) // cycle thru rigidbody
 	{
 		//cout << endl << "Checking collision for rigidbody : " << x << endl;
-		RigidBody* rb = (RigidBody*)SwapBackArray_Get(&physicsState->dynamics, x);
+		RigidBody* rb = (RigidBody*)SwapBackArray_Get(&physicsState->rigidbodies_dynamic, x);
 
 		if (rb->isStatic) continue;
 
 		// cycle thru other rigidbodies
-		for (int y = 0; y < physicsState->dynamics.count; y++)
+		for (int y = 0; y < physicsState->rigidbodies_dynamic.count; y++)
 		{
 			if (rb == 
-				(RigidBody*)SwapBackArray_Get(&physicsState->dynamics, y))
+				(RigidBody*)SwapBackArray_Get(&physicsState->rigidbodies_dynamic, y))
 			{
 				continue;
 			}
 
-			RigidBody* rb2 = (RigidBody*)SwapBackArray_Get(&physicsState->dynamics, y);
+			RigidBody* rb2 = (RigidBody*)SwapBackArray_Get(&physicsState->rigidbodies_dynamic, y);
 
 			Vector3 axes[10];
 
@@ -203,12 +203,22 @@ void Physics_Update(PhysicsState* physicsState, real32 timeStep)
 {
 	Physics_ResolveCollisions(physicsState);
 
-	for (int x = 0; x < physicsState->dynamics.count; x++)
-	{
-		//cout << x << endl;
-		RigidBody* rb = (RigidBody*)SwapBackArray_Get(&physicsState->dynamics, x);
+	SwapBackArray rigidBodies_dynamic = physicsState->rigidbodies_dynamic;
 
+	RigidBody* rigidBody = (RigidBody*)(rigidBodies_dynamic.start);
+	RigidBody* rigidBodyEnd = (RigidBody*)SwapBackArray_End(&rigidBodies_dynamic);
+
+	for (RigidBody* rb = rigidBody; rb < rigidBodyEnd; rb++)
+	{
 		RigidBody_Update(rb, timeStep);
+	}
+
+	for (RigidBody* rb = rigidBody; rb < rigidBodyEnd; rb++)
+	{
+		rb->collider_worldSpace = Collider_CalculateWorldSpace(
+			rb->collider,
+			*rb->transform,
+			physicsState);
 	}
 
 	Physics_UpdateCollisions(physicsState);

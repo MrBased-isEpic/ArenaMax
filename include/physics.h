@@ -27,15 +27,15 @@ struct Collision
 struct PhysicsState
 {
 	// List of rigidbodies that can move across the world
-	SwapBackArray dynamics;
+	SwapBackArray rigidbodies_dynamic;
 
 	Collider largePentagon;
 
-	LinearAllocator points;
-	LinearAllocator normals;
+	LinearAllocator collider_points;
+	LinearAllocator collider_normals;
 
-	LinearAllocator points_worldSpace;
-	LinearAllocator normals_worldSpace;
+	LinearAllocator collider_points_worldSpace;
+	LinearAllocator collider_normals_worldSpace;
 
 	// List of collisions that occurred this frame. 
 	// The game or the physics engine fetches it from here

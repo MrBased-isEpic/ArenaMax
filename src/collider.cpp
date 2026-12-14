@@ -7,9 +7,9 @@ Collider Collider_Create(PhysicsState* physicsSatte, uint8 noOfSides)
 	collider = {};
 	collider.noOfSides = 5;
 
-	collider.points = (Vector3*)LinearAllocator_Alloc(&physicsSatte->points,
+	collider.points = (Vector3*)LinearAllocator_Alloc(&physicsSatte->collider_points,
 		sizeof(Vector3) * collider.noOfSides);
-	collider.normals = (Vector3*)LinearAllocator_Alloc(&physicsSatte->normals,
+	collider.normals = (Vector3*)LinearAllocator_Alloc(&physicsSatte->collider_normals,
 		sizeof(Vector3) * collider.noOfSides);
 
 	return collider;
@@ -26,11 +26,11 @@ Collider Collider_CalculateWorldSpace(
 	uint16 vector3size = sizeof(Vector3);
 
 	worldSpace.points = (Vector3*)LinearAllocator_Alloc(
-		&physicsState->points_worldSpace,
+		&physicsState->collider_points_worldSpace,
 		vector3size * collider.noOfSides);
 
 	worldSpace.normals = (Vector3*)LinearAllocator_Alloc(
-		&physicsState->normals_worldSpace,
+		&physicsState->collider_normals_worldSpace,
 		vector3size * collider.noOfSides);
 
 	SwapBackArray points = SwapBackArray_Create(
@@ -41,7 +41,7 @@ Collider Collider_CalculateWorldSpace(
 	SwapBackArray worldPoints = SwapBackArray_Create(
 		vector3size,
 		collider.noOfSides,
-		worldspace.points);
+		worldSpace.points);
 
 	Matrix mat = MatrixCompose(
 		transform.translation,
@@ -51,7 +51,7 @@ Collider Collider_CalculateWorldSpace(
 	Vector3* worldPoint = worldSpace.points;
 	Vector3* point = collider.points;
 
-	Vector3* worldSpaceEnd = SwapBackArray_End(&worldPoints);
+	Vector3* worldSpaceEnd = (Vector3*)SwapBackArray_End(&worldPoints);
 
 	while(worldPoint < worldSpaceEnd)
 	{
@@ -73,7 +73,7 @@ void Collider_CalculateNormals(Collider collider)
 		LogError("Collider points pointer not initialized")
 		return;
 	}
-	if (collider.normals = nullptr)
+	if (collider.normals == nullptr)
 	{
 		LogError("Collider normals pointer not initialized")
 		return;
@@ -93,7 +93,7 @@ void Collider_CalculateNormals(Collider collider)
 	Vector3* point = collider.points;
 	Vector3* normal = collider.normals;
 
-	Vector3* pointsEnd = SwapBackArray_End(&points);
+	Vector3* pointsEnd = (Vector3*)SwapBackArray_End(&points);
 
 	while (point < pointsEnd)
 	{

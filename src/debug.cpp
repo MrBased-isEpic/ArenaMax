@@ -8,9 +8,9 @@ string Vector3String(Vector3 v)
 
 void DrawColliders(PhysicsState* physicsState)
 {
-    for (int x = 0; x < physicsState->dynamics.count; x++)
+    for (int x = 0; x < physicsState->rigidbodies_dynamic.count; x++)
     {
-        RigidBody* rb = (RigidBody*)SwapBackArray_Get(&physicsState->dynamics, x);
+        RigidBody* rb = (RigidBody*)SwapBackArray_Get(&physicsState->rigidbodies_dynamic, x);
 
         if (rb->numberOfPoints == 1)
         {
