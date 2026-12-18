@@ -213,13 +213,13 @@ void Physics_Update(PhysicsState* physicsState, real32 timeStep)
 		RigidBody_Update(rb, timeStep);
 	}
 
-	for (RigidBody* rb = rigidBody; rb < rigidBodyEnd; rb++)
-	{
-		rb->collider_worldSpace = Collider_CalculateWorldSpace(
-			rb->collider,
-			*rb->transform,
-			physicsState);
-	}
+	//for (RigidBody* rb = rigidBody; rb < rigidBodyEnd; rb++)
+	//{
+	//	rb->collider_worldSpace = Collider_CalculateWorldSpace(
+	//		rb->collider,
+	//		*rb->transform,
+	//		physicsState);
+	//}
 
 	Physics_UpdateCollisions(physicsState);
 }

@@ -34,14 +34,9 @@ set(CMAKE_TRY_COMPILE_TARGET_TYPE "STATIC_LIBRARY")
 project(ArenaMax)
 
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
-
-add_library(rayLib SHARED IMPORTED)
-
-set_target_properties(rayLib PROPERTIES
-    IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/raylib-6.0_win64_msvc16/lib/raylib.dll"
-    IMPORTED_IMPLIB "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/raylib-6.0_win64_msvc16/lib/raylibdll.lib"
-)
+add_subdirectory(thirdParty/raylib)
 
 # MY_SOURCES is defined to be a list of all the source files for my game 
 # DON'T ADD THE SOURCES BY HAND, they are already added with this macro
@@ -93,7 +88,5 @@ endif()
 
 
 target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include/)
-target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/raylib-6.0_win64_msvc16/include/)
 
-
-target_link_libraries("${CMAKE_PROJECT_NAME}" PRIVATE rayLib)
+target_link_libraries("${CMAKE_PROJECT_NAME}" PRIVATE raylib)
